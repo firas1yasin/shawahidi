@@ -20,7 +20,7 @@
    COLOUR white paper, deep folder blue, highlighter yellow for progress and the main action, red pen for gaps
    TYPE Readex Pro headings + IBM Plex Sans Arabic text
    LAYOUT one phone column (max 520px) with a bottom tab bar; on a laptop the same column centred */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1426);--out:light-dark(#e9edf6,#070b17);--card:light-dark(#f3f5fb,#161e36);--ink:light-dark(#14203d,#e9edf8);--mute:light-dark(#56627f,#a6b0ca);--line:light-dark(#dde2ee,#2a3452);--blue:light-dark(#16307a,#1c3274);--blue2:light-dark(#e6ebf8,#1f2a4d);--yel:#ffd84a;--yel2:light-dark(#fff4c2,#4a3f12);--red:light-dark(#c3301f,#ff8a7a);--f1:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;--f2:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1426);--out:light-dark(#e9edf6,#070b17);--card:light-dark(#f3f5fb,#161e36);--ink:light-dark(#14203d,#e9edf8);--mute:light-dark(#56627f,#a6b0ca);--line:light-dark(#dde2ee,#2a3452);--blue:light-dark(#16307a,#1c3274);--blue2:light-dark(#e6ebf8,#1f2a4d);--yel:#ffd84a;--yel2:light-dark(#fff4c2,#4a3f12);--red:light-dark(#c3301f,#ff8a7a);--acc:light-dark(#16307a,#9fb4f5);--f1:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;--f2:"IBM Plex Sans Arabic",Tahoma,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -148,7 +148,33 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
 .toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14.5px;z-index:20;display:none;max-width:90%;text-align:center}
 .toast.on{display:block}
 .note{font-size:13px;color:var(--mute);padding:14px 18px 0}
+.gear{margin-inline-start:8px;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;flex:none}
+.gear svg{width:22px;height:22px}
+.prompt{display:flex;gap:12px;align-items:center;width:calc(100% - 36px);margin:16px 18px 0;text-align:start;border:1.5px solid var(--yel);background:var(--yel2);border-radius:14px;padding:12px 14px;min-height:56px}
+.prompt[hidden]{display:none}
+.prompt svg,.set svg{width:26px;height:26px;flex:none;color:var(--acc)}
+.set{display:grid;gap:8px;margin-top:10px}
+.set button{display:flex;gap:12px;align-items:center;width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:62px}
+.set small,.prompt small{display:block;color:var(--mute);font-size:13.5px;font-weight:400}
+.tg{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.tg label{margin:0;font-weight:500;font-size:15.5px}
+.tg input{width:24px;height:24px;accent-color:var(--blue);flex:none}
+.imp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.imp>div{flex:1 1 200px}
+.imp .btn{margin:0;font-size:15px;flex:none}
+.prev .cell{min-height:44px;cursor:default}
+.state{font-size:14px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card)}
 .fields{padding:0 18px}
+.tool{background:var(--card);border-radius:14px;padding:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+label.filebtn{margin:12px 0 0;font-size:16px;cursor:pointer}
+.sw{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;margin:2px 0;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+input[type=time],input[type=number]{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0 8px}
+.ok{color:light-dark(#1d6b3a,#7fd39b)}
+.bad{color:var(--red)}
 </style>
 </head>
 <body>
@@ -156,11 +182,12 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
 
 <section class="view" id="v-today">
   <header class="top">
-    <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="3" width="17" height="20" rx="3" fill="#fff"/><rect x="18" y="6" width="5" height="4" rx="1" fill="#ffd84a"/><rect x="18" y="12" width="5" height="4" rx="1" fill="#ffd84a"/><path d="M8 9h7M8 13h7M8 17h4" stroke="#16307a" stroke-width="1.8" stroke-linecap="round"/></svg>شواهدي<span class="demo">نسخة تجريبية</span></div>
+    <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="3" width="17" height="20" rx="3" fill="#fff"/><rect x="18" y="6" width="5" height="4" rx="1" fill="#ffd84a"/><rect x="18" y="12" width="5" height="4" rx="1" fill="#ffd84a"/><path d="M8 9h7M8 13h7M8 17h4" stroke="#16307a" stroke-width="1.8" stroke-linecap="round"/></svg>شواهدي<span class="demo">نسخة تجريبية</span><button class="gear" id="gear" type="button" aria-label="الإعدادات والدعم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <h1 id="hello">صباح الخير</h1>
     <div class="sub" id="hdate"></div>
     <div class="now" id="now"></div>
   </header>
+  <button class="prompt" id="notifPrompt" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span><b>فعّل تذكير الحصص</b><small>تنبيه قبل كل حصة، وتذكير في نصها تصوّر الشاهد</small></span></button>
   <div class="sec">
     <h2 id="dayTitle">حصص اليوم</h2>
     <p class="hint">اضغط على أي حصة تشوف تحضيرها الجاهز.</p>
@@ -178,8 +205,20 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
     <div class="sub">تدخله مرة وحدة بداية الفصل، والتطبيق يرتب لك كل يوم لحاله.</div>
   </header>
   <div class="sec">
+    <div class="imp"><div><b>عندك الجدول ملف PDF؟</b><div class="hint">ارفعه والتطبيق يعبّي الجدول لحاله، وتراجعه قبل الحفظ.</div></div><button class="btn y" id="pdfBtn" type="button">ارفع PDF</button><input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden></div>
     <div class="grid"><table><thead><tr><th scope="col">الحصة</th><th scope="col">الأحد</th><th scope="col">الاثنين</th><th scope="col">الثلاثاء</th><th scope="col">الأربعاء</th><th scope="col">الخميس</th></tr></thead><tbody id="tbl"></tbody></table></div>
     <p class="hint">اضغط على أي خانة عشان تعدّلها.</p>
+  </div>
+  <div class="sec">
+    <div class="tool">
+      <h3>أوقات الحصص</h3>
+      <div class="g2">
+        <div><label for="tStart">بداية أول حصة</label><input type="time" id="tStart"></div>
+        <div><label for="tLen">مدة الحصة (دقيقة)</label><input type="number" id="tLen" min="30" max="60" inputmode="numeric"></div>
+        <div><label for="tAfter">الفسحة بعد الحصة</label><select id="tAfter"><option value="1">الأولى</option><option value="2">الثانية</option><option value="3">الثالثة</option><option value="4">الرابعة</option><option value="5">الخامسة</option><option value="6">السادسة</option></select></div>
+        <div><label for="tBrk">مدة الفسحة (دقيقة)</label><input type="number" id="tBrk" min="10" max="45" inputmode="numeric"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -210,6 +249,7 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
     <button class="btn y" id="pdf" type="button">تحميل الملف PDF</button>
     <button class="btn g" id="reset" type="button">رجّع الأمثلة التجريبية</button>
   </div>
+  <div class="sec" style="padding-top:0"><button class="btn g w" id="supBtn2" type="button">الدعم والبلاغات</button></div>
 </section>
 
 <nav class="nav" aria-label="التنقل">
@@ -257,6 +297,58 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
   </div>
 </div>
 
+<div class="shade" id="shImp">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="impH">
+    <div class="hd"><h2 id="impH">الجدول من الملف</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+    <div id="impBody"></div>
+  </div>
+</div>
+
+<div class="shade" id="shSet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setH">
+    <div class="hd"><h2 id="setH">الإعدادات والدعم</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+    <div class="set">
+      <button type="button" data-go="notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span><b>تذكير الحصص</b><small>قبل كل حصة، وفي نصها تذكير تصوّر الشاهد</small></span></button>
+      <button type="button" data-go="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 10v7M9 14l3 3 3-3"/></svg><span><b>استيراد الجدول من PDF</b><small>ارفع ملف الجدول ويتعبّى لحاله</small></span></button>
+      <button type="button" data-go="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg><span><b>الدعم والبلاغات</b><small>مشكلة، اقتراح، أو سؤال</small></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="shade" id="shNotif">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="notifH">
+    <div class="hd"><h2 id="notifH">تذكير الحصص</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+    <div class="tg"><label for="nBefore">تنبيه قبل الحصة بـ ٥ دقائق</label><input type="checkbox" id="nBefore"></div>
+    <div class="tg"><label for="nMid">تذكير في نص الحصة: صوّر الشاهد</label><input type="checkbox" id="nMid"></div>
+    <p class="state" id="nState"></p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="nOn" type="button">فعّل التنبيهات</button><button class="btn g" id="nTest" type="button">جرّب تنبيه</button></div>
+    <h3 style="margin-top:24px">تذكيرات تشتغل حتى لو التطبيق مقفل</h3>
+    <p class="hint">نضيف حصصك لتقويم جوالك، وكل حصة معها التنبيهات اللي اخترتها فوق.</p>
+    <button class="btn y w" id="nCal" type="button" style="margin-top:12px">أضف التذكيرات لتقويم الجوال</button>
+  </div>
+</div>
+
+<div class="shade" id="shImp">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="impH">
+    <div class="hd"><h2 id="impH">استيراد الجدول</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+    <div id="impBody"></div>
+  </div>
+</div>
+
+<div class="shade" id="shSup">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="supH">
+    <div class="hd"><h2 id="supH">الدعم والبلاغات</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+    <label for="sType">نوع البلاغ</label>
+    <select id="sType"><option>مشكلة في التطبيق</option><option>اقتراح ميزة</option><option>استفسار</option></select>
+    <label for="sMsg">اكتب لنا</label>
+    <textarea id="sMsg" placeholder="مثال: زر الإضافة ما يفتح الكاميرا عندي"></textarea>
+    <label for="sName">اسمك (اختياري)</label>
+    <input type="text" id="sName">
+    <div style="margin-top:16px"><button class="btn y w" id="sSend" type="button">أرسل البلاغ عبر واتساب</button></div>
+    <p class="hint">يوصلنا البلاغ مع نوع جهازك، عشان نحل المشكلة أسرع.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -265,9 +357,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=x=>Number(x).toLocaleString('ar-SA',{useGrouping:false});
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
-const P=[['07:00','07:45'],['07:45','08:30'],['08:30','09:15'],['09:40','10:25'],['10:25','11:10'],['11:10','11:55'],['11:55','12:40']];
 const ORD=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'];
 const tm=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+let P=[];
+const T0={start:'07:00',len:45,after:3,brk:25};
+function calcP(){const t=st.times;let m=tm(t.start);P=[];for(let i=0;i<7;i++){P.push([hm(m),hm(m+t.len)]);m+=t.len;if(i+1===t.after)m+=t.brk}}
 const ft=t=>{let[h,m]=t.split(':').map(Number);if(h>12)h-=12;return N(h)+':'+N(m).padStart(2,'٠')};
 const GR={'١':'أول متوسط','٢':'ثاني متوسط','٣':'ثالث متوسط','1':'أول متوسط','2':'ثاني متوسط','3':'ثالث متوسط'};
 const clsName=c=>{if(!c)return '';const[g,s]=c.split('/');return GR[g]?GR[g]+(s?' ('+s+')':''):c};
@@ -310,10 +406,12 @@ const S0=[
  [[M,'٢/أ'],[M,'٢/ب'],null,[M,'١/ج'],null,[M,'١/أ'],['انتظار','']],
  [[M,'١/ب'],null,[M,'١/ج'],[M,'٢/أ'],[M,'٢/ب'],null,null]];
 const SEED=[[3,'تعلّم تعاوني في مجموعات لحل مسائل الأعداد الصحيحة','١/أ',2],[10,'اختبار قصير في جمع الأعداد الصحيحة','١/ب',3],[6,'عرض تفاعلي على السبورة الذكية لخط الأعداد','١/ج',5],[2,'رسالة لولي أمر طالب عن تحسّن مستواه','٢/أ',6],[7,'تكريم الطلاب المتميزين في حل الواجبات','٢/ب',8],[4,'حصة تقوية للطلاب المتعثرين في الكسور','١/أ',9],[9,'تحليل نتائج الاختبار الأول وتصنيف الطلاب حسب المستوى','١/ب',12],[1,'حضور دورة التعلّم النشط','',14],[3,'استراتيجية فكّر، زاوج، شارك في درس المعادلات','٢/أ',15],[0,'المناوبة اليومية وقت الفسحة','',16],[10,'ورقة عمل في نظرية فيثاغورس','٢/ب',17],[5,'إعداد خطة درس المعادلات','١/ج',20],[6,'فيديو قصير عن الرياضيات في الحياة اليومية','٢/أ',22],[1,'حضور درس تطبيقي عند زميل في القسم','',25]];
-const fresh=()=>({name:'أ. أحمد',school:'المتوسطة الأولى بجدة',subject:'رياضيات',sched:JSON.parse(JSON.stringify(S0)),ev:SEED.map(([b,w,c,a],i)=>({id:'s'+i,b,w,c,s:M,at:Date.now()-a*864e5,d:describe(b,w,c,M),img:''}))});
+const fresh=()=>({name:'أ. أحمد',school:'المتوسطة الأولى بجدة',subject:'رياضيات',times:{...T0},sched:JSON.parse(JSON.stringify(S0)),ev:SEED.map(([b,w,c,a],i)=>({id:'s'+i,b,w,c,s:M,at:Date.now()-a*864e5,d:describe(b,w,c,M),img:''}))});
 let st;
 try{st=JSON.parse(localStorage.getItem('shawahidi-v1'))}catch(e){}
 if(!st||!st.ev)st=fresh();
+if(!st.times)st.times={...T0};
+calcP();
 const save=()=>{try{localStorage.setItem('shawahidi-v1',JSON.stringify(st));return true}catch(e){return false}};
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -336,8 +434,9 @@ function renderToday(){
  else if(pick<0)h=`<div><div class="tag">خلصت حصص اليوم</div><b>لا تنسى تضيف شواهد اليوم</b></div>`;
  else h=`<div><div class="tag">${cur>=0?'الحصة الحالية':'حصتك الجاية'} · الحصة ${ORD[pick]}</div><b>${esc(day[pick][0])} · ${esc(clsName(day[pick][1]))}</b></div><div class="t">${ft(P[pick][0])}</div>`;
  $('#now').innerHTML=h;
- $('#dayList').innerHTML=P.map((p,i)=>{const x=day[i];const r=x?`<button type="button" class="per${i===cur?' cur':''}" data-p="${i}"><span class="tt">${ft(p[0])}<small>الحصة ${ORD[i]}</small></span><span><span class="nm">${esc(x[0])}</span><br><span class="cl">${esc(clsName(x[1]))||'—'}</span></span><span class="go">التحضير</span></button>`:`<div class="per free"><span class="tt">${ft(p[0])}<small>الحصة ${ORD[i]}</small></span><span class="nm">فراغ</span><span></span></div>`;return (i===3?'<div class="brk">الفسحة · ٩:١٥ إلى ٩:٤٠</div>':'')+r}).join('');
+ $('#dayList').innerHTML=P.map((p,i)=>{const x=day[i];const r=x?`<button type="button" class="per${i===cur?' cur':''}" data-p="${i}"><span class="tt">${ft(p[0])}<small>الحصة ${ORD[i]}</small></span><span><span class="nm">${esc(x[0])}</span><br><span class="cl">${esc(clsName(x[1]))||'—'}</span></span><span class="go">التحضير</span></button>`:`<div class="per free"><span class="tt">${ft(p[0])}<small>الحصة ${ORD[i]}</small></span><span class="nm">فراغ</span><span></span></div>`;return (i===st.times.after&&i>0?`<div class="brk">الفسحة · ${ft(P[i-1][1])} إلى ${ft(P[i][0])}</div>`:'')+r}).join('');
  const filled=new Set(st.ev.map(e=>e.b)).size;
+ $('#notifPrompt').hidden=!!(st.nt&&st.nt.on);
  $('#miniN').textContent=N(st.ev.length);
  $('#miniT').textContent=N(filled)+' من '+N(11)+' بند فيها شواهد · اضغط تشوف الملف';
 }
@@ -438,14 +537,197 @@ $('#cClear').onclick=()=>{st.sched[cell[0]][cell[1]]=null;save();close('#shCell'
 
 [['#fName','name'],['#fSchool','school'],['#fSub','subject']].forEach(([s,k])=>$(s).addEventListener('input',e=>{st[k]=e.target.value;save();renderDoc()}));
 $('#pdf').onclick=()=>toast('في النسخة الكاملة يطلع لك الملف PDF جاهز للطباعة بضغطة');
-$('#reset').onclick=()=>{st=fresh();save();open=-1;renderFile();toast('رجعت الأمثلة التجريبية')};
+$('#reset').onclick=()=>{st=fresh();st.nt={on:false,before:true,mid:true};calcP();save();open=-1;renderFile();toast('رجعت الأمثلة التجريبية')};
+
+/* ---------- الإعدادات ---------- */
+$('#gear').onclick=()=>openSh('#shSet');
+$('#shSet').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;close('#shSet');const g=b.dataset.go;
+ if(g==='notif')openNotif();else if(g==='support')openSh('#shSup');else{location.hash='#schedule';$('#pdfIn').click()}});
+
+/* ---------- الدعم والبلاغات ---------- */
+const SUPPORT_WA='';
+$('#supBtn2').onclick=()=>openSh('#shSup');
+$('#sSend').onclick=()=>{
+ const m=$('#sMsg').value.trim();if(!m){toast('اكتب البلاغ أول');return}
+ const dev=(navigator.userAgent.match(/iPhone|iPad|Android|Macintosh|Windows/)||['غير معروف'])[0];
+ const n=$('#sName').value.trim();
+ const t='بلاغ من تطبيق شواهدي\nالنوع: '+$('#sType').value+'\n'+m+'\n'+(n?'المرسل: '+n+'\n':'')+'الجهاز: '+dev;
+ if(SUPPORT_WA){location.href='https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent(t);return}
+ try{navigator.clipboard.writeText(t)}catch(e){}
+ toast('نسخت البلاغ، أرسله لنا على الواتساب');
+};
+
+/* ---------- التنبيهات ---------- */
+st.nt=Object.assign({on:false,before:true,mid:true},st.nt||{});
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const standalone=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const canN=()=>'Notification' in window;
+let swReg=null;
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}catch(e){}
+const notify=(title,body)=>{
+ toast(title+' · '+body);
+ if(!canN()||Notification.permission!=='granted')return;
+ const o={body,icon:'icon-192.png',badge:'icon-192.png',lang:'ar',dir:'rtl',tag:title};
+ try{if(swReg&&swReg.showNotification)swReg.showNotification(title,o);else new Notification(title,o)}catch(e){}
+};
+function nState(){
+ let s;
+ if(!canN())s=isIOS&&!standalone?'على الآيفون: أضف التطبيق للشاشة الرئيسية أول (زر المشاركة ثم "إضافة إلى الشاشة الرئيسية")، وافتحه من الأيقونة وفعّل التنبيهات. أو استخدم خيار التقويم تحت.':'متصفحك ما يدعم التنبيهات. استخدم خيار التقويم تحت.';
+ else if(Notification.permission==='denied')s='التنبيهات مقفلة من إعدادات المتصفح. فعّلها من الإعدادات، أو استخدم خيار التقويم تحت.';
+ else if(Notification.permission==='granted'&&st.nt.on)s='التنبيهات شغالة. توصلك والتطبيق مفتوح أو في الخلفية.';
+ else s='اضغط "فعّل التنبيهات" ووافق على الطلب اللي يطلع لك.';
+ $('#nState').textContent=s;
+ $('#nOn').textContent=st.nt.on?'وقّف التنبيهات':'فعّل التنبيهات';
+ $('#notifPrompt').hidden=!!st.nt.on;
+}
+function openNotif(){$('#nBefore').checked=st.nt.before;$('#nMid').checked=st.nt.mid;nState();openSh('#shNotif')}
+$('#notifPrompt').onclick=openNotif;
+$('#nBefore').onchange=e=>{st.nt.before=e.target.checked;save()};
+$('#nMid').onchange=e=>{st.nt.mid=e.target.checked;save()};
+$('#nOn').onclick=()=>{
+ if(st.nt.on){st.nt.on=false;save();nState();toast('وقفت التنبيهات');return}
+ if(!canN()){nState();return}
+ Notification.requestPermission().then(p=>{st.nt.on=p==='granted';save();nState();if(st.nt.on)notify('تم تفعيل التنبيهات','بنذكّرك قبل كل حصة وفي نصها')});
+};
+$('#nTest').onclick=()=>{
+ const x=st.sched[dayIdx()].find(Boolean)||['رياضيات','١/أ'];
+ notify('بعد ٥ دقائق: '+x[0],(clsName(x[1])||'')+' · الحصة الأولى');
+ if(!canN()||Notification.permission!=='granted')setTimeout(()=>toast('هذا شكل التذكير. فعّل التنبيهات عشان يوصلك برا التطبيق'),2800);
+};
+const fired=new Set();
+function tick(){
+ if(!st.nt.on)return;
+ const n=new Date(),d=n.getDay();if(d>4)return;
+ const mins=n.getHours()*60+n.getMinutes(),k=n.toDateString();
+ st.sched[d].forEach((x,i)=>{if(!x)return;const s=tm(P[i][0]);
+  if(st.nt.before&&mins===s-5&&!fired.has(k+'b'+i)){fired.add(k+'b'+i);notify('بعد ٥ دقائق: '+x[0],(clsName(x[1])||'')+' · الحصة '+ORD[i])}
+  if(st.nt.mid&&mins===s+22&&!fired.has(k+'m'+i)){fired.add(k+'m'+i);notify('نص الحصة '+ORD[i],'صوّرت شاهد اليوم؟ افتح شواهدي وأضفه بضغطة')}
+ });
+}
+setInterval(tick,20000);tick();
+
+const p2=n=>String(n).padStart(2,'0');
+const icsEsc=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+function buildIcs(){
+ const now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const u=new Date(now.getTime()+120*864e5),U=u.getUTCFullYear()+p2(u.getUTCMonth()+1)+p2(u.getUTCDate())+'T000000Z';
+ const BY=['SU','MO','TU','WE','TH'];
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shawahidi//ar','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:حصصي','BEGIN:VTIMEZONE','TZID:Asia/Riyadh','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0300','TZOFFSETTO:+0300','TZNAME:+03','END:STANDARD','END:VTIMEZONE'];
+ const t=(ds,h,m)=>ds+'T'+p2(h)+p2(m)+'00';
+ st.sched.forEach((day,d)=>{
+  const dt=new Date(now);dt.setDate(dt.getDate()+((d-dt.getDay()+7)%7));
+  const ds=dt.getFullYear()+p2(dt.getMonth()+1)+p2(dt.getDate());
+  day.forEach((x,i)=>{if(!x)return;
+   const s=tm(P[i][0]),e=tm(P[i][1]),nm=x[0]+(x[1]?' · '+clsName(x[1]):''),rr='RRULE:FREQ=WEEKLY;BYDAY='+BY[d]+';UNTIL='+U;
+   L.push('BEGIN:VEVENT','UID:c'+d+i+'-'+stamp+'@shawahidi','DTSTAMP:'+stamp,'DTSTART;TZID=Asia/Riyadh:'+t(ds,s/60|0,s%60),'DTEND;TZID=Asia/Riyadh:'+t(ds,e/60|0,e%60),rr,'SUMMARY:'+icsEsc(nm),'DESCRIPTION:'+icsEsc('الحصة '+ORD[i]));
+   if(st.nt.before)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('بعد ٥ دقائق: '+nm),'TRIGGER:-PT5M','END:VALARM');
+   L.push('END:VEVENT');
+   if(st.nt.mid){const m=s+22;
+    L.push('BEGIN:VEVENT','UID:m'+d+i+'-'+stamp+'@shawahidi','DTSTAMP:'+stamp,'DTSTART;TZID=Asia/Riyadh:'+t(ds,m/60|0,m%60),'DTEND;TZID=Asia/Riyadh:'+t(ds,(m+5)/60|0,(m+5)%60),rr,'SUMMARY:'+icsEsc('صوّر شاهد · '+nm),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('نص الحصة: لا تنسى تصوّر الشاهد'),'TRIGGER:PT0S','END:VALARM','END:VEVENT')}
+  });
+ });
+ L.push('END:VCALENDAR');return L.join('\r\n');
+}
+$('#nCal').onclick=()=>{
+ const url='data:text/calendar;charset=utf-8,'+encodeURIComponent(buildIcs());
+ if(isIOS){location.href=url}else{const a=document.createElement('a');a.href=url;a.download='hissasi.ics';document.body.appendChild(a);a.click();a.remove()}
+ toast(isIOS?'اختر "إضافة الكل" عشان تنضاف للتقويم':'افتح الملف اللي نزل واختر التقويم');
+};
+
+/* ---------- استيراد الجدول من PDF ---------- */
+const AD='٠١٢٣٤٥٦٧٨٩';
+const toW=s=>s.replace(/[٠-٩]/g,c=>AD.indexOf(c));
+const toA=s=>String(s).replace(/[0-9]/g,c=>AD[c]);
+const nrm=s=>s.normalize('NFKC').replace(/[ً-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+const rev=s=>[...s].reverse().join('');
+const unflip=s=>rev(s).replace(/[0-9٠-٩\/\\\-]+/g,m=>rev(m));
+const DK=['احد','اثنين','ثلاثا','اربعا','خميس'];
+const ORDK=['اول','ثاني','ثالث','رابع','خامس','سادس','سابع','ثامن'];
+const dayOf=s=>{const n=nrm(s);if(n.length>14)return null;for(let i=0;i<5;i++){if(n.includes(DK[i]))return{d:i,r:false};if(rev(n).includes(DK[i]))return{d:i,r:true}}return null};
+const perOf=s=>{const n=toW(nrm(s));if(/^\d$/.test(n)&&+n>=1&&+n<=8)return +n;
+ const r=n.includes('حصه')?n:rev(n).includes('حصه')?rev(n):'';if(!r)return null;
+ const dg=r.match(/\d/);if(dg)return +dg[0];for(let i=0;i<8;i++)if(r.includes(ORDK[i]))return i+1;return null};
+function cellOf(txt,fallback){
+ let t=toW(txt.normalize('NFKC')).replace(/\s+/g,' ').trim();
+ if(!t||/^(فراغ|-+|—|\.)$/.test(t))return null;
+ let cls='';const m=t.match(/(\d{1,2})\s*[\/\\\-]\s*(\d{1,2}|[ء-ي])(?![ء-ي])/);
+ if(m){cls=toA(m[1])+'/'+toA(m[2]);t=t.replace(m[0],' ')}
+ let sub=t.replace(/[\d\/\\\-()]+/g,' ').replace(/\s+/g,' ').trim();
+ if(!sub||sub.length<2)sub=fallback;
+ return[sub,cls];
+}
+function parseGrid(items,fallback){
+ const days=[];let revN=0;
+ items.forEach(it=>{const r=dayOf(it.s);if(r&&!days[r.d]){days[r.d]=it;if(r.r)revN++}});
+ const found=[0,1,2,3,4].filter(i=>days[i]);
+ if(found.length<3)return null;
+ const spread=a=>Math.max(...a)-Math.min(...a);
+ const rows=spread(found.map(i=>days[i].y))>spread(found.map(i=>days[i].x));
+ const A=rows?'y':'x',B=rows?'x':'y';
+ const dc=[];found.forEach(i=>dc[i]=days[i][A]);
+ const f0=found[0],fl=found[found.length-1],sl=(dc[fl]-dc[f0])/(fl-f0);
+ for(let i=0;i<5;i++)if(dc[i]==null){const a=found.filter(j=>j<i).pop(),b=found.find(j=>j>i);dc[i]=a!=null&&b!=null?dc[a]+(dc[b]-dc[a])*(i-a)/(b-a):a!=null?dc[a]+sl*(i-a):dc[b]-sl*(b-i)}
+ const gap=Math.abs(sl)||20,lo=Math.min(...dc)-gap/2,hi=Math.max(...dc)+gap/2;
+ const isDay=new Set(found.map(i=>days[i]));
+ const labB=found.reduce((p,i)=>p+days[i][B],0)/found.length;
+ const heads=[];
+ items.forEach(it=>{if(isDay.has(it))return;const v=it[A];if(v>=lo&&v<=hi)return;const p=perOf(it.s);if(p&&heads[p]==null)heads[p]=it[B]});
+ let cv=heads.map((v,i)=>v!=null?[i,v]:null).filter(Boolean);
+ if(cv.length<4){
+  const inBand=items.filter(it=>!isDay.has(it)&&it[A]>=lo&&it[A]<=hi);
+  const vs=inBand.map(c=>c[B]).sort((a,b)=>a-b),cl=[];
+  vs.forEach(v=>{const l=cl[cl.length-1];if(l&&v-l.max<gap*0.6){l.max=v;l.s+=v;l.n++}else cl.push({max:v,s:v,n:1})});
+  let cs=cl.map(c=>c.s/c.n).filter(c=>Math.abs(c-labB)>gap*0.4);
+  if(cs.length<2)return null;
+  const desc=rows?labB>(Math.max(...cs)+Math.min(...cs))/2:true;
+  cs.sort((a,b)=>desc?b-a:a-b);
+  cv=cs.slice(0,8).map((v,i)=>[i+1,v]);
+ }
+ const cg=cv.length>1?Math.abs(cv[cv.length-1][1]-cv[0][1])/(cv[cv.length-1][0]-cv[0][0]):gap;
+ const g=[0,1,2,3,4].map(()=>[0,1,2,3,4,5,6].map(()=>[]));
+ items.forEach(it=>{
+  if(isDay.has(it))return;const v=it[A];if(v<lo||v>hi)return;
+  let d=0,bd=1e9;dc.forEach((c,i)=>{const z=Math.abs(c-v);if(z<bd){bd=z;d=i}});if(bd>gap*0.55)return;
+  let p=-1,bp=1e9;cv.forEach(([i,c])=>{const z=Math.abs(c-it[B]);if(z<bp){bp=z;p=i}});if(p<1||p>7||bp>cg*0.55)return;
+  g[d][p-1].push(it);
+ });
+ const flip=revN>found.length/2;
+ const out=g.map(day=>day.map(cell=>{if(!cell.length)return null;cell.sort((a,b)=>b.y-a.y||b.x-a.x);return cellOf(cell.map(c=>flip?unflip(c.s):c.s).join(' '),fallback)}));
+ return out.flat().some(Boolean)?out:null;
+}
+let pdfLib=null;
+const loadPdf=()=>pdfLib?Promise.resolve(pdfLib):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{pdfLib=window.pdfjsLib;pdfLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(pdfLib)};s.onerror=rej;document.head.appendChild(s)});
+let parsed=null;
+const impMsg=h=>{$('#impBody').innerHTML=h;openSh('#shImp')};
+$('#pdfBtn').onclick=()=>$('#pdfIn').click();
+$('#pdfIn').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ impMsg('<div class="think"><span class="dots"><i></i><i></i><i></i></span>يقرأ الجدول من الملف…</div>');
+ try{
+  const lib=await loadPdf();
+  const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
+  const pg=await doc.getPage(1),tc=await pg.getTextContent();
+  const items=tc.items.filter(it=>(it.str||'').trim()).map(it=>({s:it.str.trim(),x:it.transform[4]+(it.width||0)/2,y:it.transform[5]}));
+  parsed=items.length?parseGrid(items,st.subject):null;
+  if(!parsed){impMsg('<p>ما قدرت أقرأ الجدول من هالملف. غالباً الملف صورة ممسوحة أو تنسيقه مختلف.</p><p class="hint">تقدر تعبّي الجدول يدوي، أو ترسل لنا الملف من "الدعم والبلاغات" عشان نضيف دعم لتنسيقه.</p><div class="row" style="margin-top:14px"><button class="btn g" type="button" data-close>تمام</button><button class="btn" type="button" id="impSup">أرسل الملف للدعم</button></div>');$('#impSup').onclick=()=>{close('#shImp');openSh('#shSup');$('#sType').value='مشكلة في التطبيق';$('#sMsg').value='ملف الجدول PDF ما انقرأ، أبغى أرسله لكم'};return}
+  const n=parsed.flat().filter(Boolean).length;
+  impMsg(`<p>قرأت <b>${N(n)} حصة</b> من الملف. راجعها، وإذا فيه غلط تقدر تعدّله بعدين من الجدول.</p><div class="grid prev"><table><thead><tr><th scope="col">الحصة</th>${DAYS.map(d=>`<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${P.map((p,i)=>`<tr><th scope="row">${N(i+1)}</th>${parsed.map(d=>{const x=d[i];return `<td><div class="cell${x?'':' e'}">${x?`<b>${esc(x[0])}</b>${esc(x[1])}`:'فراغ'}</div></td>`}).join('')}</tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:16px"><button class="btn y" type="button" id="impOk">اعتمد الجدول</button><button class="btn g" type="button" data-close>إلغاء</button></div>`);
+  $('#impOk').onclick=()=>{st.sched=parsed;save();close('#shImp');location.hash='#schedule';route();toast('انحفظ جدولك الجديد')};
+ }catch(err){impMsg('<p>صار خطأ وأنا أفتح الملف. تأكد إنه ملف PDF وجرب مرة ثانية.</p><div style="margin-top:14px"><button class="btn g w" type="button" data-close>تمام</button></div>')}
+});
+
+/* ---------- أوقات الحصص ---------- */
+function fillTimes(){$('#tStart').value=st.times.start;$('#tLen').value=st.times.len;$('#tAfter').value=String(st.times.after);$('#tBrk').value=st.times.brk}
+[['#tStart','start',v=>/^\d{2}:\d{2}$/.test(v)?v:null],['#tLen','len',v=>{v=+v;return v>=30&&v<=60?v:null}],['#tAfter','after',v=>+v||null],['#tBrk','brk',v=>{v=+v;return v>=10&&v<=45?v:null}]].forEach(([s,k,ok])=>{
+ $(s).addEventListener('change',e=>{const v=ok(e.target.value);if(v==null){fillTimes();toast('القيمة غير مناسبة');return}st.times[k]=v;calcP();save();renderSched();toast('انحفظت أوقات الحصص')});
+});
 
 const VIEWS=['today','schedule','evidence','file'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('.nav a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- ({today:renderToday,schedule:renderSched,evidence:renderEv,file:renderFile})[v]();
+ ({today:renderToday,schedule:()=>{renderSched();fillTimes()},evidence:renderEv,file:renderFile})[v]();
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
